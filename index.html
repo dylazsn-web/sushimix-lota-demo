@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sushimix Lota, sushi para llevar y con reparto en Lota</title>
+    <meta name="description" content="Sushi para llevar y con reparto en Lota. Arme su pedido con su dirección y envíelo listo por WhatsApp." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FFFDF9" />
+    <meta property="og:title" content="Sushimix Lota, sushi para llevar y con reparto en Lota" />
+    <meta property="og:description" content="Sushi para llevar y con reparto en Lota. Arme su pedido con su dirección y envíelo listo por WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:url" content="https://dylazsn-web.github.io/sushimix-lota-demo/" />
+    <meta property="og:image" content="https://dylazsn-web.github.io/sushimix-lota-demo/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fuentes/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/portada-celular.webp" as="image" media="(max-width: 899px)" />
+    <link rel="preload" href="media/portada-escritorio.webp" as="image" media="(min-width: 900px)" />
+    <style>
+/* Sushimix Lota v3 (19-dic-2026): maqueta B elegida por Dylan. Clara y japonesa moderna:
+ * blanco cálido, logo real sobre blanco, foto macro con luz de día, trazo de pincel rojo bajo el título,
+ * tarjetas blancas de 2 columnas con «+» rojo, filete dorado fino y barra inferior «Mi pedido (n)».
+ * Paleta de la marca: rojo del logo #C8312E, burdeos #7A1F2B, dorado #D4A63A (solo filetes), blanco crema. */
+
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fuentes/geist.woff2") format("woff2-variations"); }
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-hero: clamp(2.5rem, 4.6vw + 1.3rem, 4.75rem);
+  --text-section: clamp(1.75rem, 1.6vw + 1.25rem, 2.625rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms; --dur-short: 200ms;
+  --container: 1180px; --gutter: 16px;
+  --blanco: #FFFDF9; --crema: #F8F2E9; --crema-2: #F1E8DB;
+  --tinta: #221D1B; --tinta-2: #4A423E; --gris: #6B625D;
+  --linea: #ECE3D6; --linea-2: #DCCFBE;
+  --rojo: #C8312E; --rojo-hover: #AE2724; --burdeos: #7A1F2B; --oro: #D4A63A;
+  --verde: #2FA84F; --error: #A3221F;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px; --radius-sm: 10px; --nav-h: 62px; --barra-h: 64px;
+  --sombra: 0 1px 2px rgb(70 45 20 / 0.06), 0 6px 18px -6px rgb(70 45 20 / 0.12);
+}
+:root { --section-gap: 60px; }
+@media (min-width: 900px) { :root { --gutter: 40px; --section-gap: 104px; --nav-h: 76px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanco); color: var(--tinta); font-family: var(--font); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; caret-color: var(--rojo); }
+::selection { background: var(--rojo); color: #fff; }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+h1, h2, h3 { margin: 0; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, video { max-width: 100%; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+.contenedor { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* trazo de pincel (el del logo) */
+.pincel { display: block; color: var(--rojo); width: min(100%, 300px); height: auto; }
+
+/* botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1.5px solid var(--linea-2); border-radius: var(--radius-sm); background: var(--blanco); color: var(--tinta); font-size: var(--text-md); font-weight: 600; text-decoration: none; cursor: pointer; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-short) ease, border-color var(--dur-short) ease, color var(--dur-short) ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(0.97); }
+/* .btn--oro lo pinta el carrito (pagina.js, igual a la v2): aquí es el mismo botón rojo */
+.btn--rojo, .btn--oro { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.btn--rojo svg { transition: transform var(--dur-short) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--tinta-2); }
+  .btn--rojo:hover, .btn--oro:hover { background: var(--rojo-hover); border-color: var(--rojo-hover); }
+  .btn--rojo:hover svg { transform: translateX(3px); }
+  a.enlace:hover { color: var(--rojo); }
+}
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+/* cabecera blanca con el logo real y filete dorado */
+.nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: var(--blanco); border-bottom: 1px solid var(--oro); }
+.nav__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.nav__marca { display: block; flex: none; }
+.nav__marca img { height: 46px; width: auto; mix-blend-mode: multiply; }
+.nav__der { display: flex; align-items: center; gap: var(--space-xl); }
+.nav__links { display: none; gap: var(--space-lg); font-size: var(--text-sm); font-weight: 500; color: var(--tinta-2); }
+.nav__links a { text-decoration: none; }
+.nav .btn { display: none; min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.estado { display: grid; justify-items: end; line-height: 1.2; text-align: right; }
+.estado b { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.9375rem; color: var(--tinta); }
+.estado b::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 3px rgb(47 168 79 / 0.16); }
+.estado span { font-size: var(--text-xs); color: var(--gris); }
+@media (min-width: 900px) { .nav__marca img { height: 56px; } .nav__links { display: flex; } .nav .btn { display: inline-flex; } }
+
+/* portada: foto macro grande con luz de día */
+.hero { position: relative; isolation: isolate; height: clamp(372px, 95vw, 440px); overflow: hidden; background: var(--crema); }
+.hero__foto { position: absolute; inset: 0; z-index: -2; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 78%; opacity: 0; transition: opacity 0.5s ease; }
+.hero__video.is-playing { opacity: 1; }
+.hero__video--pc { display: none; }
+@media (min-width: 900px) { .hero__video--cel { display: none; } .hero__video--pc { display: block; object-position: 70% 60%; } }
+@media (prefers-reduced-motion: reduce) { .hero__video { display: none; } }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 78%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(255 253 249 / 0.82) 0%, rgb(255 253 249 / 0.5) 38%, rgb(255 253 249 / 0) 62%); pointer-events: none; }
+.hero__in { padding-top: clamp(30px, 8vw, 48px); }
+.hero h1 { font-size: var(--text-hero); line-height: 0.98; letter-spacing: -0.04em; max-width: 10.4ch; text-wrap: wrap; color: var(--tinta); }
+.hero .pincel { margin-top: 10px; width: min(42vw, 176px); }
+.hero__frase { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero__acciones { margin-top: 16px; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.hero__acciones .btn--rojo { min-height: 46px; font-size: 1rem; padding: 0 18px; box-shadow: 0 8px 20px -10px rgb(200 49 46 / 0.6); }
+.aviso { position: absolute; right: var(--gutter); bottom: 12px; padding: 3px 9px; border-radius: 999px; background: rgb(255 253 249 / 0.86); font-size: 0.75rem; color: var(--tinta-2); }
+@media (min-width: 900px) {
+  .hero { height: clamp(520px, 44vw, 640px); }
+  .hero__foto img { object-position: 70% 60%; }
+  .hero::before { background: linear-gradient(90deg, rgb(255 253 249 / 0.9) 0%, rgb(255 253 249 / 0.6) 34%, rgb(255 253 249 / 0) 56%); }
+  .hero__in { padding-top: clamp(64px, 7vw, 104px); }
+  .hero h1 { max-width: 10.4ch; }
+  .hero .pincel { margin-top: 14px; width: 300px; }
+  .hero__acciones .btn--rojo { min-height: 54px; font-size: 1.0625rem; padding: 0 24px; }
+  .hero__frase { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin-top: 20px; max-width: 34ch; font-size: var(--text-lg); color: var(--tinta-2); }
+  .hero__acciones { margin-top: 28px; }
+}
+
+/* entrada única de la portada (CSS, visible igual sin scripts) */
+.entra { animation: entra 560ms var(--ease-out) both; }
+.entra:nth-child(2) { animation-delay: 60ms; } .entra:nth-child(3) { animation-delay: 110ms; } .entra:nth-child(4) { animation-delay: 150ms; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+.pincel path { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: reduce) { .entra { animation-name: aparece; animation-duration: 200ms; } @keyframes aparece { from { opacity: 0; } } }
+
+/* la carta = el pedido: tarjetas blancas de 2 columnas */
+.pedido { padding-top: 14px; }
+@media (max-width: 899px) { .pedido > .contenedor { padding-inline: 9px; } .pedido__ilus, .pedido__entrega, .pedido__pie { margin-inline: 7px; } }
+.pedido__cuerpo { display: grid; gap: var(--space-xl); align-items: start; }
+@media (min-width: 900px) { .pedido { padding-top: var(--space-2xl); } .pedido__cuerpo { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--space-2xl); } }
+.seccion__cab.pedido__cab { display: none; }
+@media (min-width: 900px) { .seccion__cab.pedido__cab { display: grid; } }
+.pedido__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+@media (min-width: 900px) { .pedido__lista { gap: var(--space-lg); } }
+.pitem { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linea); border-radius: var(--radius); box-shadow: var(--sombra); overflow: hidden; transition: border-color var(--dur-short) ease, box-shadow var(--dur-short) ease; }
+.pitem.is-on { border-color: var(--rojo); box-shadow: 0 0 0 1px var(--rojo), var(--sombra); }
+.pitem__foto { margin: 0; aspect-ratio: 8 / 5; background: var(--crema-2); }
+.pitem__foto img { width: 100%; height: 100%; object-fit: cover; }
+.pitem__cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; padding: 10px 9px 12px 11px; }
+.pitem__nombre { font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.pitem__precio { margin-top: 3px; font-size: 0.8125rem; color: var(--gris); line-height: 1.3; }
+@media (min-width: 900px) { .pitem__nombre { font-size: 1.25rem; } .pitem__precio { font-size: var(--text-sm); } .pitem__cuerpo { padding: 14px 14px 16px 18px; } }
+.pitem__cant { display: flex; align-items: center; gap: 4px; }
+.pitem__cant button { position: relative; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: var(--rojo); color: #fff; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-short) ease, opacity var(--dur-short) ease; }
+.pitem__cant button::after { content: ""; position: absolute; inset: -7px; }
+.pitem__cant button svg { width: 16px; height: 16px; }
+.pitem.is-on .pitem__cant button { width: 38px; height: 38px; }
+@media (min-width: 900px) { .pitem__cant button { width: 38px; height: 38px; } }
+.pitem__cant button:active { transform: scale(0.9); }
+.pitem__menos { background: var(--crema-2) !important; color: var(--tinta) !important; }
+.pitem__cant button:disabled { opacity: 0.35; cursor: not-allowed; }
+.pitem__n { min-width: 2.2ch; text-align: center; font-weight: 700; font-size: 1.0625rem; }
+/* sin unidades: solo el «+» rojo, como en la maqueta; con unidades: − n + a lo ancho */
+.pitem:not(.is-on) .pitem__menos, .pitem:not(.is-on) .pitem__n { display: none; }
+.pitem.is-on .pitem__cant { grid-column: 1 / -1; justify-content: space-between; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--linea); }
+@media (hover: hover) and (pointer: fine) { .pitem__mas:hover { background: var(--rojo-hover); } }
+.pitem__nota { display: block; padding: 0 10px 12px 12px; }
+@media (min-width: 900px) { .pitem__nota { padding: 0 14px 16px 18px; } }
+.pitem__nota span, .resumen__campos label > span { display: block; margin-bottom: var(--space-2xs); font-size: var(--text-xs); color: var(--tinta-2); line-height: 1.35; }
+.pedido input[type=text], .pedido textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--linea-2); border-radius: var(--radius-sm); background: var(--blanco); color: var(--tinta); font-size: 16px; }
+.pedido input[type=text]:focus-visible, .pedido textarea:focus-visible { outline: 2px solid var(--rojo); outline-offset: 0; border-color: transparent; }
+.pedido textarea { min-height: 80px; resize: vertical; }
+.pedido__ilus { margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--gris); }
+.pedido__entrega { margin: var(--space-lg) 0 0; padding: 0; border: 0; min-width: 0; }
+.pedido__entrega legend { padding: 0; margin-bottom: var(--space-sm); font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.02em; }
+.pedido__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pedido__radio { position: relative; cursor: pointer; }
+.pedido__radio input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pedido__radio span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-sm); text-align: center; border: 1.5px solid var(--linea-2); border-radius: var(--radius-sm); background: #fff; font-size: var(--text-sm); font-weight: 600; color: var(--tinta-2); transition: background-color var(--dur-short) ease, color var(--dur-short) ease, border-color var(--dur-short) ease; }
+.pedido__radio input:checked + span { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.pedido__radio input:focus-visible + span { outline: 2px solid var(--rojo); outline-offset: 2px; }
+.pedido__pie { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--gris); max-width: 52ch; }
+.pedido__resumen { padding: var(--space-lg) 18px; border: 1px solid #E6D3A4; border-radius: var(--radius); background: #fff; box-shadow: var(--sombra); scroll-margin-top: calc(var(--nav-h) + 16px); }
+@media (min-width: 900px) { .pedido__resumen { position: sticky; top: calc(var(--nav-h) + 24px); padding: var(--space-lg); } }
+.resumen__titulo { font-size: 1.5rem; }
+.resumen__vacio { margin-top: var(--space-sm); color: var(--gris); font-size: var(--text-sm); }
+.resumen__lista { margin-top: var(--space-md); display: grid; border-top: 1px solid var(--linea); }
+.resumen__lista li { padding-block: var(--space-sm); border-bottom: 1px solid var(--linea); }
+.resumen__lista b { font-weight: 700; color: var(--rojo); }
+.resumen__lista i { display: block; font-style: normal; font-size: var(--text-sm); color: var(--gris); }
+.resumen__total { margin-top: var(--space-md); font-weight: 600; }
+.resumen__total small { display: block; margin-top: 2px; font-weight: 400; font-size: var(--text-sm); color: var(--gris); }
+.resumen__campos { margin-top: var(--space-lg); display: grid; gap: var(--space-md); }
+.resumen__campos label > span { font-size: var(--text-sm); }
+.resumen__duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+.resumen__error { margin-top: var(--space-md); padding: var(--space-sm); border: 1px solid var(--error); border-radius: var(--radius-sm); background: #FBEDEC; color: var(--error); font-size: var(--text-sm); }
+.resumen__acciones { margin-top: var(--space-lg); display: grid; gap: var(--space-sm); }
+.resumen__acciones .btn { width: 100%; }
+.resumen__conf { margin-top: var(--space-lg); display: flex; gap: var(--space-sm); align-items: flex-start; font-size: var(--text-sm); cursor: pointer; }
+.resumen__conf input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--rojo); }
+.resumen__datos { margin-top: var(--space-md); display: grid; gap: var(--space-2xs); font-size: var(--text-sm); }
+.resumen__datos span { color: var(--gris); }
+
+/* barra inferior «Mi pedido (n)» (celular) */
+.pedido__barra { position: fixed; inset: auto 0 0; z-index: 45; height: calc(var(--barra-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--blanco); border-top: 1px solid var(--oro); box-shadow: 0 -8px 24px -16px rgb(70 45 20 / 0.25); transform: translateY(100%); visibility: hidden; transition: transform 260ms var(--ease-drawer), visibility 0s linear 260ms; }
+.pedido__barra.is-visible { transform: none; visibility: visible; transition: transform 300ms var(--ease-drawer), visibility 0s; }
+.pedido__barra a { height: var(--barra-h); display: flex; align-items: center; gap: 14px; padding-inline: 22px; text-decoration: none; color: var(--tinta); -webkit-tap-highlight-color: transparent; }
+.pedido__barra a:active .barra__txt { transform: scale(0.98); }
+.barra__bolsa { width: 26px; height: 26px; color: var(--rojo); flex: none; }
+.barra__txt { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; transition: transform var(--dur-press) var(--ease-out); }
+.pedido__barra-n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 999px; background: var(--rojo); color: #fff; font-size: 0.9375rem; font-weight: 700; }
+.barra__flecha { margin-left: auto; width: 22px; height: 22px; color: var(--tinta); }
+@media (min-width: 900px) { .pedido__barra { display: none !important; } }
+
+/* secciones */
+.seccion { padding-block: var(--section-gap) 0; }
+.seccion--crema { margin-top: var(--section-gap); padding-block: var(--section-gap); background: var(--crema); }
+.seccion--crema + .seccion { padding-top: var(--section-gap); }
+.seccion__cab { display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+.seccion__cab h2 { font-size: var(--text-section); }
+.seccion__cab .pincel { width: 120px; margin-top: -2px; }
+.seccion__nota { color: var(--gris); max-width: 52ch; }
+
+/* cómo pedir */
+.como__grid { display: grid; gap: var(--space-xl); align-items: center; }
+@media (min-width: 900px) { .pasos { max-width: 760px; } }
+.pasos { display: grid; gap: var(--space-sm); }
+.paso { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md); background: #fff; border: 1px solid var(--linea); border-radius: var(--radius); }
+.paso__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--rojo); color: #fff; font-weight: 700; font-size: 1.0625rem; }
+.paso h3 { font-size: var(--text-lg); letter-spacing: -0.015em; line-height: 1.25; padding-top: 2px; }
+.paso p { margin-top: var(--space-2xs); color: var(--tinta-2); font-size: 0.9375rem; }
+/* carruseles */
+.pista { display: flex; gap: 12px; overflow-x: auto; padding: 0 var(--gutter) var(--space-md); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--linea-2) transparent; }
+@media (min-width: 1260px) { .pista { padding-inline: calc((100% - var(--container)) / 2 + var(--gutter)); scroll-padding-inline: calc((100% - var(--container)) / 2 + var(--gutter)); } }
+.pista:focus-visible { outline-offset: -2px; }
+.pista > li { flex: none; scroll-snap-align: start; }
+/* fotos reales del local: tarjetas chicas */
+.foto { margin: 0; width: min-content; padding: 6px 6px 10px; background: #fff; border: 1px solid var(--linea); border-radius: var(--radius); box-shadow: var(--sombra); }
+.foto img { height: 150px; width: auto; max-width: none; border-radius: 9px; }
+.foto figcaption { margin-top: 8px; padding-inline: 4px; font-size: var(--text-xs); color: var(--gris); line-height: 1.35; }
+@media (min-width: 900px) { .foto img { height: 190px; } }
+
+/* reseñas */
+.nota-google { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nota-google b { font-size: 2.5rem; font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.nota-google span { color: var(--tinta-2); font-size: var(--text-sm); }
+.pista > li.resena { width: min(82vw, 340px); display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg) 20px; background: #fff; border: 1px solid var(--linea); border-radius: var(--radius); box-shadow: var(--sombra); }
+.resena__estrellas { display: flex; gap: 3px; color: var(--oro); }
+.resena__estrellas svg { width: 16px; height: 16px; }
+.resena blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--tinta); }
+.resena__autor { margin-top: auto; font-size: var(--text-sm); }
+.resena__autor b { display: block; font-weight: 600; }
+.resena__autor span { color: var(--gris); }
+
+/* contacto */
+.datos { display: grid; background: #fff; border: 1px solid var(--linea); border-radius: var(--radius); padding-inline: 18px; }
+.datos > div { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr); gap: var(--space-md); padding-block: 14px; border-bottom: 1px solid var(--linea); }
+.datos > div:last-child { border-bottom: 0; }
+.datos dt { color: var(--gris); font-size: var(--text-sm); padding-top: 2px; }
+.datos dd { margin: 0; font-weight: 500; }
+.datos a { text-decoration: none; color: var(--rojo); }
+.contacto__acciones { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+@media (max-width: 420px) { .contacto__acciones .btn { flex: 1 1 100%; } }
+@media (min-width: 900px) { .contacto__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; } }
+
+/* pie */
+.pie { margin-top: var(--section-gap); padding-block: var(--space-xl) calc(var(--barra-h) + var(--space-2xl) + env(safe-area-inset-bottom)); background: var(--crema); border-top: 1px solid var(--oro); }
+@media (min-width: 900px) { .pie { padding-bottom: var(--space-xl); } }
+.pie__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); align-items: center; font-size: var(--text-sm); color: var(--gris); }
+.pie__in img { height: 44px; width: auto; mix-blend-mode: multiply; }
+
+/* botón fijo de WhatsApp: consulta abierta */
+.wafab { position: fixed; z-index: 60; right: var(--space-md); bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 18px 0 14px; border: 1px solid var(--linea-2); border-radius: 999px; background: #fff; color: var(--tinta); font-size: var(--text-sm); font-weight: 600; text-decoration: none; box-shadow: 0 8px 22px -10px rgb(70 45 20 / 0.35); transition: opacity var(--dur-short) ease, transform var(--dur-press) var(--ease-out); }
+.wafab:active { transform: scale(0.97); }
+.wafab svg { color: #1FA855; }
+body:not(.pasa-hero) .wafab, body.en-pedido .wafab { opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .wafab:hover { border-color: var(--tinta-2); } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 0.01ms !important; } }
+#tope { position: absolute; top: 0; left: 0; width: 1px; height: 24px; pointer-events: none; }
+
+    </style>
+  </head>
+  <body>
+    <span id="tope" aria-hidden="true"></span>
+    <header class="nav">
+      <div class="contenedor nav__in">
+        <a class="nav__marca" href="#inicio" aria-label="Sushimix Lota, inicio"><img src="media/logo.webp" alt="Sushimix Lota" width="539" height="168" /></a>
+        <div class="nav__der">
+          <nav class="nav__links" aria-label="Secciones">
+            <a class="enlace" href="#pedido">Carta</a>
+            <a class="enlace" href="#como">Cómo pedir</a>
+            <a class="enlace" href="#resenas">Reseñas</a>
+            <a class="enlace" href="#contacto">Contacto</a>
+          </nav>
+          <p class="estado"><b>Atendiendo hoy</b><span>desde las 15:00</span></p>
+          <a class="btn btn--rojo" href="#pedido">Pedir</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="hero__foto">
+          <picture><source media="(min-width: 900px)" srcset="media/portada-escritorio.webp" width="1600" height="1067" /><img src="media/portada-celular.webp" alt="Imagen ilustrativa: palillos que levantan un nigiri de salmón" width="820" height="1230" fetchpriority="high" /></picture>
+          <video class="hero__video hero__video--cel" muted playsinline autoplay loop preload="metadata" disablepictureinpicture poster="media/portada-celular.webp" tabindex="-1" aria-hidden="true"><source src="media/portada-video-9x16.mp4" type="video/mp4" /></video>
+          <video class="hero__video hero__video--pc" muted playsinline autoplay loop preload="metadata" disablepictureinpicture poster="media/portada-escritorio.webp" tabindex="-1" aria-hidden="true"><source src="media/portada-video-16x9.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="contenedor hero__in">
+          <h1 id="hero-titulo" class="entra">Sushi para llevar o con reparto</h1>
+          <div class="entra"><svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg></div>
+          <p class="hero__frase entra">Sushimix Lota, en Lota Bajo. Arme su pedido y envíelo listo por WhatsApp.</p>
+          <div class="hero__acciones entra">
+            <a class="btn btn--rojo" href="#pedido">Armar mi pedido <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 10h12.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <p class="aviso">Video ilustrativo</p>
+      </section>
+
+      <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+        <div class="contenedor">
+          <div class="pedido__cab seccion__cab">
+            <h2 id="pedido-titulo">La carta</h2>
+            <svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg>
+            <p class="seccion__nota">Elija sus productos y escriba en la nota la variedad que quiere. El local confirma variedades, precios y total.</p>
+          </div>
+          <div class="pedido__cuerpo">
+            <div class="pedido__carta">
+              <ul class="pedido__lista">
+              <li class="pitem" data-id="rolls-bandeja">
+                <figure class="pitem__foto"><img src="media/rolls-bandeja.webp" alt="Foto ilustrativa: bandeja con rolls de salmón, palta y sésamo" width="640" height="400" loading="lazy" decoding="async" /></figure>
+                <div class="pitem__cuerpo">
+                  <div>
+                    <h3 class="pitem__nombre">Rolls en bandeja</h3>
+                    <p class="pitem__precio">Precio a confirmar</p>
+                  </div>
+                  <div class="pitem__cant" role="group" aria-label="Cantidad de Rolls en bandeja">
+                    <button type="button" class="pitem__menos" aria-label="Quitar uno de Rolls en bandeja" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                    <output class="pitem__n" aria-live="polite">0</output>
+                    <button type="button" class="pitem__mas" aria-label="Agregar uno de Rolls en bandeja"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                  </div>
+                </div>
+                <label class="pitem__nota" hidden>
+                  <span>Escriba en la nota la variedad y la cantidad de piezas (opcional)</span>
+                  <input type="text" maxlength="140" autocomplete="off" />
+                </label>
+              </li>
+              <li class="pitem" data-id="rolls-makis">
+                <figure class="pitem__foto"><img src="media/rolls-makis.webp" alt="Foto ilustrativa: makis con nori y rolls con sésamo" width="640" height="400" loading="lazy" decoding="async" /></figure>
+                <div class="pitem__cuerpo">
+                  <div>
+                    <h3 class="pitem__nombre">Rolls y makis</h3>
+                    <p class="pitem__precio">Precio a confirmar</p>
+                  </div>
+                  <div class="pitem__cant" role="group" aria-label="Cantidad de Rolls y makis">
+                    <button type="button" class="pitem__menos" aria-label="Quitar uno de Rolls y makis" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                    <output class="pitem__n" aria-live="polite">0</output>
+                    <button type="button" class="pitem__mas" aria-label="Agregar uno de Rolls y makis"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                  </div>
+                </div>
+                <label class="pitem__nota" hidden>
+                  <span>Escriba en la nota la variedad y la cantidad de piezas (opcional)</span>
+                  <input type="text" maxlength="140" autocomplete="off" />
+                </label>
+              </li>
+              <li class="pitem" data-id="hand-roll">
+                <figure class="pitem__foto"><img src="media/hand-roll.webp" alt="Foto ilustrativa: hand roll apanado cortado por la mitad" width="640" height="400" loading="lazy" decoding="async" /></figure>
+                <div class="pitem__cuerpo">
+                  <div>
+                    <h3 class="pitem__nombre">Hand roll</h3>
+                    <p class="pitem__precio">Precio a confirmar</p>
+                  </div>
+                  <div class="pitem__cant" role="group" aria-label="Cantidad de Hand roll">
+                    <button type="button" class="pitem__menos" aria-label="Quitar uno de Hand roll" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                    <output class="pitem__n" aria-live="polite">0</output>
+                    <button type="button" class="pitem__mas" aria-label="Agregar uno de Hand roll"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                  </div>
+                </div>
+                <label class="pitem__nota" hidden>
+                  <span>Escriba en la nota el relleno que prefiere (opcional)</span>
+                  <input type="text" maxlength="140" autocomplete="off" />
+                </label>
+              </li>
+              <li class="pitem" data-id="torta-sushi">
+                <figure class="pitem__foto"><img src="media/torta-sushi.webp" alt="Foto ilustrativa: torta de sushi con salmón y palta" width="640" height="400" loading="lazy" decoding="async" /></figure>
+                <div class="pitem__cuerpo">
+                  <div>
+                    <h3 class="pitem__nombre">Torta de sushi</h3>
+                    <p class="pitem__precio">Precio a confirmar</p>
+                  </div>
+                  <div class="pitem__cant" role="group" aria-label="Cantidad de Torta de sushi">
+                    <button type="button" class="pitem__menos" aria-label="Quitar uno de Torta de sushi" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                    <output class="pitem__n" aria-live="polite">0</output>
+                    <button type="button" class="pitem__mas" aria-label="Agregar uno de Torta de sushi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+                  </div>
+                </div>
+                <label class="pitem__nota" hidden>
+                  <span>Producto nuevo anunciado por el local. Consulte tamaños y disponibilidad (opcional)</span>
+                  <input type="text" maxlength="140" autocomplete="off" />
+                </label>
+              </li>
+              </ul>
+              <p class="pedido__ilus">Fotos ilustrativas. Las fotos reales del local están más abajo, en «Del local».</p>
+            <fieldset class="pedido__entrega">
+              <legend>¿Cómo lo quiere?</legend>
+              <div class="pedido__opciones">
+                <label class="pedido__radio"><input type="radio" name="entrega" value="retiro" checked /><span>Retiro en el local</span></label>
+                <label class="pedido__radio"><input type="radio" name="entrega" value="delivery" /><span>Con reparto</span></label>
+              </div>
+            </fieldset>
+              <p class="pedido__pie">Precios a confirmar por WhatsApp: el local no publica su carta con precios. Reparto: consulte su zona por WhatsApp.</p>
+            </div>
+            <aside class="pedido__resumen" id="pedido-resumen" aria-label="Resumen de su pedido"></aside>
+          </div>
+        </div>
+        <div class="pedido__barra">
+          <a href="#pedido-resumen">
+            <svg class="barra__bolsa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.2a1 1 0 0 1-1 .8H7a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span class="barra__txt">Mi pedido <span class="pedido__barra-n">0</span></span>
+            <svg class="barra__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="seccion seccion--crema" id="como" aria-labelledby="como-titulo">
+        <div class="contenedor">
+          <div class="seccion__cab"><h2 id="como-titulo">Cómo pedir</h2><svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg></div>
+          <div class="como__grid">
+            <ol class="pasos">
+              <li class="paso"><span class="paso__n" aria-hidden="true">1</span><div><h3>Elija su pedido</h3><p>Agregue sus productos con los botones + y −. En la nota de cada uno escriba la variedad que quiere.</p></div></li>
+              <li class="paso"><span class="paso__n" aria-hidden="true">2</span><div><h3>Retiro o reparto, y su dirección</h3><p>Elija si retira en el local o si lo quiere con reparto. Si es reparto, escriba su dirección ahí mismo.</p></div></li>
+              <li class="paso"><span class="paso__n" aria-hidden="true">3</span><div><h3>Revise y envíe</h3><p>Verá su pedido completo antes de enviarlo. Se abre WhatsApp con el mensaje ya escrito, con su dirección incluida.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion" id="fotos" aria-labelledby="fotos-titulo">
+        <div class="contenedor">
+          <div class="seccion__cab">
+            <h2 id="fotos-titulo">Del local</h2><svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg>
+            <p class="seccion__nota">Fotos publicadas por el local en Google Maps. Deslice para ver más.</p>
+          </div>
+        </div>
+        <ul class="pista" tabindex="0" aria-label="Fotos del local">
+          <li><figure class="foto"><img src="media/carrusel-1.webp" alt="Bandeja con rolls de distintas coberturas" width="576" height="380" loading="lazy" decoding="async" /><figcaption>Bandeja con rolls de distintas coberturas</figcaption></figure></li>
+          <li><figure class="foto"><img src="media/carrusel-2.webp" alt="Tres makis con alga nori sobre una tabla de bambú" width="380" height="380" loading="lazy" decoding="async" /><figcaption>Tres makis con alga nori sobre una tabla de bambú</figcaption></figure></li>
+          <li><figure class="foto"><img src="media/carrusel-3.webp" alt="Dos bandejas de rolls con coberturas naranjas y negras" width="380" height="380" loading="lazy" decoding="async" /><figcaption>Dos bandejas de rolls con coberturas naranjas y negras</figcaption></figure></li>
+          <li><figure class="foto"><img src="media/carrusel-4.webp" alt="Roll envuelto en papel" width="380" height="380" loading="lazy" decoding="async" /><figcaption>Roll envuelto en papel</figcaption></figure></li>
+          <li><figure class="foto"><img src="media/carrusel-5.webp" alt="Afiche de Sushimix Lota: atendemos todos los días del año" width="676" height="380" loading="lazy" decoding="async" /><figcaption>Afiche de Sushimix Lota: atendemos todos los días del año</figcaption></figure></li>
+        </ul>
+      </section>
+
+      <section class="seccion" id="resenas" aria-labelledby="resenas-titulo">
+        <div class="contenedor">
+          <div class="seccion__cab">
+            <h2 id="resenas-titulo">Lo que dicen en Google</h2><svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg>
+            <p class="nota-google"><b>4,6</b><span>de 5 en Google, con 165 reseñas</span></p>
+            <p class="seccion__nota">Reseñas de clientes publicadas en Google Maps. Calificación del local: 4,6 de 5 con 165 reseñas.</p>
+          </div>
+        </div>
+        <ul class="pista" tabindex="0" aria-label="Reseñas de Google">
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Excelente sushi, muy buena atención, muy buena implementacion del local, muy rico todo, sigan mejorando !!!</blockquote><p class="resena__autor"><b>Jeremías Miranda</b><span>Hace 4 años, en Google</span></p></li>
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Increíble calidad de productos, los mejores de la zona y la atención es super buena y amable, 100% recomendable</blockquote><p class="resena__autor"><b>Giovanni Alexander Concha Orellana</b><span>Hace 6 años, en Google</span></p></li>
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Son los sushis más ricos que he probado! Lejos los mejores!</blockquote><p class="resena__autor"><b>Javiera Liguencura</b><span>Hace 6 años, en Google</span></p></li>
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Muy rico sushi, muy amables y se dan el trabajo de hacer promos vegetarianas</blockquote><p class="resena__autor"><b>Fernanda Pérez Guzmán</b><span>Hace 6 años, en Google</span></p></li>
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Muy rico, contundente y llega caliente, super recomendado a todos.</blockquote><p class="resena__autor"><b>DRP</b><span>Hace 5 años, en Google</span></p></li>
+          <li class="resena"><p class="resena__estrellas" role="img" aria-label="5 estrellas de 5"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></p><blockquote>Muy buena la atención, excelente preparación de sus productos y muy ricos</blockquote><p class="resena__autor"><b>Graciela Elizabeth Leal Suazo</b><span>Hace 6 años, en Google</span></p></li>
+        </ul>
+      </section>
+
+      <section class="seccion" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="contenedor contacto__grid">
+          <div class="seccion__cab"><h2 id="contacto-titulo">Retiro y contacto</h2><svg class="pincel " viewBox="0 0 320 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M3 12.6C40 9.4 96 6.6 160 5.2c52-1.1 104-1.3 157-.2-50 2.6-100 4.6-152 6.6-50 2-98 4.2-139 5.8-9 .3-16 .2-23-1.8-3.6-1-3.4-2.6 0-3z"/><path fill="currentColor" opacity=".55" d="M30 14.6c60-2.6 140-5 230-6.4-80 2.6-160 5.4-230 7.6z"/><path fill="currentColor" opacity=".4" d="M60 6.8c70-2 150-3.4 236-3.6-82 1.6-160 3.2-236 4.6z"/></svg></div>
+          <div>
+            <dl class="datos">
+              <div><dt>Dirección</dt><dd>Caupolicán 330, Lota Bajo</dd></div>
+              <div><dt>Horario</dt><dd>Lunes a domingo, desde las 15:00</dd></div>
+              <div><dt>Reparto</dt><dd>Consulte su zona por WhatsApp</dd></div>
+              <div><dt>Teléfono</dt><dd><a class="enlace" href="tel:+56442920237">+56 44 292 0237</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a class="enlace" href="https://wa.me/56975460628?text=Hola%20Sushimix%20Lota%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener">+56 9 7546 0628</a></dd></div>
+              <div><dt>Instagram</dt><dd><a class="enlace" href="https://www.instagram.com/sushimixlota/" target="_blank" rel="noopener">@sushimixlota</a></dd></div>
+            </dl>
+            <div class="contacto__acciones">
+              <a class="btn btn--rojo" href="#pedido">Armar mi pedido</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sushimix%20Lota%2C%20Caupolic%C3%A1n%20330%2C%20Lota%2C%20Lota%20Bajo" target="_blank" rel="noopener">Cómo llegar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor pie__in">
+        <img src="media/logo.webp" alt="Sushimix Lota" width="539" height="168" style="height:44px" />
+        <p>© 2026 Sushimix Lota, Caupolicán 330, Lota Bajo</p>
+      </div>
+    </footer>
+
+    <a class="wafab" href="https://wa.me/56975460628?text=Hola%20Sushimix%20Lota%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Sushimix Lota"><svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.5 1.9 6.3L4 28l7-1.8c1.7.9 3.8 1.4 5 1.4 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.4-.5-4.8-1.4l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.5-1.7-3.3-1.7-5.1C5.8 9.4 10.4 5 16 5s10.2 4.4 10.2 9.9S21.6 24.8 16 24.8zm5.6-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></a>
+
+    <script type="application/json" id="pedido-datos">{"nombre":"Sushimix Lota","whatsapp":"56975460628","etiqueta":"Su pedido","titulo":"Arme su pedido","intro":"Elija sus productos, escriba en la nota la variedad que quiere, indique si retira o si lo quiere con reparto (con su dirección) y revise el resumen. Se envía por WhatsApp ya armado. El local confirma variedades, precios y total.","entregas":[{"id":"retiro","label":"Retiro en el local","mensaje":"Retiro en el local (Caupolicán 330, Lota Bajo)"},{"id":"delivery","label":"Con reparto","mensaje":"Con reparto","direccion":true}],"entregaTitulo":"¿Cómo lo quiere?","fecha":false,"saludo":"Hola Sushimix Lota, quisiera hacer un pedido","cierreMensaje":"Revisé este resumen y confirmo que es lo que quiero pedir. Quedo atento a que me confirmen variedades, precio y total.","pieCarta":"Precios a confirmar por WhatsApp: el local no publica su carta con precios en Maps, Facebook ni Instagram. Reparto: consulte su zona por WhatsApp.","grupos":[{"titulo":"Su carta","items":[{"id":"rolls-bandeja","nombre":"Rolls en bandeja","detalle":"Escriba en la nota la variedad y la cantidad de piezas"},{"id":"rolls-makis","nombre":"Rolls y makis","detalle":"Escriba en la nota la variedad y la cantidad de piezas"},{"id":"hand-roll","nombre":"Hand roll","detalle":"Escriba en la nota el relleno que prefiere"},{"id":"torta-sushi","nombre":"Torta de sushi","detalle":"Producto nuevo anunciado por el local. Consulte tamaños y disponibilidad"}]}],"marca":["SUSHI","MIX"]}</script>
+    <script>
+// Carrito v3: lógica y mensaje IDÉNTICOS a la v2 (mensaje(), waUrl(), resumen y validación sin cambios).
+// Cambian solo la barra inferior (siempre con su número, aparece deslizando) y un pulso breve en el contador.
+(() => {
+  const cfg = JSON.parse(document.getElementById('pedido-datos').textContent);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fmt = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const items = new Map(cfg.grupos.flatMap((g) => g.items).map((i) => [i.id, i]));
+  const orden = [...items.keys()];
+  const estado = new Map();           // id -> { qty, nota }
+  const campos = { nombre: '', direccion: '', fecha: '', hora: '', general: '' };
+  let entrega = cfg.entregas[0].id;
+  let paso = 'edicion';               // 'edicion' | 'revision'
+  const el = $('#pedido-resumen');
+  const sec = $('#pedido');
+  const barra = $('.pedido__barra');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  const lineas = () => orden.filter((id) => (estado.get(id)?.qty || 0) > 0).map((id) => ({ it: items.get(id), ...estado.get(id) }));
+  const cuenta = () => lineas().reduce((a, l) => a + l.qty, 0);
+  const totales = () => {
+    const ls = lineas();
+    const con = ls.filter((l) => l.it.precio);
+    return { subtotal: con.reduce((a, l) => a + l.it.precio * l.qty, 0), sinPrecio: ls.filter((l) => !l.it.precio), conPrecio: con.length };
+  };
+  const ent = () => cfg.entregas.find((e) => e.id === entrega);
+  const pideFecha = () => !!cfg.fecha && ent().id === 'retiro';
+
+  function fechaBonita(v) {
+    if (!v) return '';
+    const [a, m, d] = v.split('-').map(Number);
+    const dt = new Date(a, m - 1, d);
+    const dia = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dt.getDay()];
+    return dia + ' ' + String(d).padStart(2, '0') + '-' + String(m).padStart(2, '0') + '-' + a;
+  }
+
+  function mensaje() {
+    const t = totales();
+    const L = [cfg.saludo, ''];
+    L.push('Entrega: ' + ent().mensaje);
+    if (ent().direccion) L.push('Dirección: ' + campos.direccion.trim());
+    if (pideFecha()) {
+      L.push('Día preferido: ' + fechaBonita(campos.fecha));
+      L.push('Hora preferida: ' + campos.hora);
+      L.push('(a confirmar por el local)');
+    }
+    if (campos.nombre.trim()) L.push('Nombre: ' + campos.nombre.trim());
+    L.push('', 'Mi pedido:');
+    lineas().forEach((l) => L.push('- ' + l.qty + ' x ' + l.it.nombre + (l.nota.trim() ? ' (nota: ' + l.nota.trim() + ')' : '')));
+    if (campos.general.trim()) L.push('', 'Nota general: ' + campos.general.trim());
+    L.push('');
+    if (t.conPrecio) L.push('Subtotal de referencia: ' + fmt(t.subtotal) + (t.sinPrecio.length ? ' (no incluye: ' + t.sinPrecio.map((l) => l.it.nombre).join(', ') + '; precio a confirmar)' : ''));
+    else L.push('Precio a confirmar por el local.');
+    if (t.conPrecio) L.push('Los precios son de referencia; el local confirma el total.');
+    L.push('', cfg.cierreMensaje);
+    return L.join('\n');
+  }
+  const waUrl = () => 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(mensaje());
+
+  function totalHtml() {
+    const t = totales();
+    if (!cuenta()) return '';
+    if (!t.conPrecio) return '<p class="resumen__total">Total a confirmar por WhatsApp</p>';
+    return '<p class="resumen__total">Subtotal de referencia: ' + fmt(t.subtotal) +
+      '<small>' + (t.sinPrecio.length ? 'No incluye: ' + t.sinPrecio.map((l) => esc(l.it.nombre)).join(', ') + ' (precio a confirmar por WhatsApp). ' : '') + 'Precios de referencia; el local confirma el total.</small></p>';
+  }
+
+  function pintaLista() {
+    $$('.pitem').forEach((li) => {
+      const e = estado.get(li.dataset.id) || { qty: 0, nota: '' };
+      $('.pitem__n', li).textContent = e.qty;
+      $('.pitem__menos', li).disabled = e.qty === 0;
+      li.classList.toggle('is-on', e.qty > 0);
+      $('.pitem__nota', li).hidden = e.qty === 0;
+    });
+    const n = cuenta();
+    const badge = $('.pedido__barra-n');
+    if (badge.textContent !== String(n)) {
+      badge.textContent = n;
+      if (badge.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) badge.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22)' }, { transform: 'scale(1)' }], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    }
+    $('.pedido__barra a').setAttribute('aria-label', 'Ver mi pedido, ' + n + (n === 1 ? ' producto' : ' productos'));
+  }
+
+  function pintaResumen(error) {
+    const ls = lineas();
+    if (paso === 'revision') return pintaRevision();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Su pedido</h3>' +
+      (ls.length
+        ? '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + (l.nota.trim() ? '<i>Nota: ' + esc(l.nota.trim()) + '</i>' : '') + '</li>').join('') + '</ul>' + totalHtml()
+        : '<p class="resumen__vacio">Aún no agrega productos. Use los botones + de la carta.</p>') +
+      '<div class="resumen__campos">' +
+        '<label><span>Su nombre (opcional)</span><input type="text" data-c="nombre" maxlength="60" autocomplete="name" value="' + esc(campos.nombre) + '" /></label>' +
+        (e.direccion ? '<label><span>Dirección de entrega</span><input type="text" data-c="direccion" maxlength="120" autocomplete="street-address" value="' + esc(campos.direccion) + '" /></label>' : '') +
+        (pideFecha() ? '<div class="resumen__duo"><label><span>Día preferido</span><input type="date" data-c="fecha" value="' + esc(campos.fecha) + '" /></label><label><span>Hora preferida</span><input type="time" data-c="hora" value="' + esc(campos.hora) + '" /></label></div>' : '') +
+        '<label><span>Nota general (opcional)</span><textarea data-c="general" maxlength="240">' + esc(campos.general) + '</textarea></label>' +
+      '</div>' +
+      '<p class="resumen__error" role="alert" ' + (error ? '' : 'hidden') + '>' + esc(error || '') + '</p>' +
+      '<div class="resumen__acciones"><button type="button" class="btn btn--oro" data-accion="revisar">Revisar mi pedido</button></div>';
+  }
+
+  function pintaRevision() {
+    const ls = lineas();
+    const e = ent();
+    el.innerHTML =
+      '<h3 class="resumen__titulo">Confirme su pedido</h3>' +
+      '<ul class="resumen__lista">' + ls.map((l) => '<li><b>' + l.qty + ' ×</b> ' + esc(l.it.nombre) + '<i>' + (l.nota.trim() ? 'Nota: ' + esc(l.nota.trim()) : 'Sin nota') + '</i></li>').join('') + '</ul>' +
+      totalHtml() +
+      '<div class="resumen__datos">' +
+        '<p><span>Entrega:</span> ' + esc(e.label) + '</p>' +
+        (e.direccion ? '<p><span>Dirección:</span> ' + esc(campos.direccion.trim()) + '</p>' : '') +
+        (pideFecha() ? '<p><span>Día preferido:</span> ' + esc(fechaBonita(campos.fecha)) + '</p><p><span>Hora preferida:</span> ' + esc(campos.hora) + '</p><p><span>El local confirma el día y la hora.</span></p>' : '') +
+        (campos.nombre.trim() ? '<p><span>Nombre:</span> ' + esc(campos.nombre.trim()) + '</p>' : '') +
+        (campos.general.trim() ? '<p><span>Nota general:</span> ' + esc(campos.general.trim()) + '</p>' : '') +
+      '</div>' +
+      '<label class="resumen__conf"><input type="checkbox" data-accion="confirmo" /><span>Confirmo que este es el pedido que quiero enviar.</span></label>' +
+      '<div class="resumen__acciones"><a class="btn btn--oro" data-accion="enviar" role="link" aria-disabled="true" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
+      '<button type="button" class="btn" data-accion="editar">Volver a editar</button></div>';
+  }
+
+  function valida() {
+    if (!cuenta()) return 'Agregue al menos un producto.';
+    const e = ent();
+    if (e.direccion && !campos.direccion.trim()) return 'Escriba la dirección de entrega.';
+    if (pideFecha() && (!campos.fecha || !campos.hora)) return 'Indique el día y la hora preferidos para el retiro.';
+    return '';
+  }
+
+  sec.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button, a[data-accion]');
+    if (!b) return;
+    const li = b.closest('.pitem');
+    if (li) {
+      const id = li.dataset.id;
+      const e = estado.get(id) || { qty: 0, nota: '' };
+      if (b.classList.contains('pitem__mas')) e.qty = Math.min(e.qty + 1, 20);
+      else if (b.classList.contains('pitem__menos')) e.qty = Math.max(e.qty - 1, 0);
+      else return;
+      estado.set(id, e);
+      if (paso === 'revision') paso = 'edicion';
+      pintaLista(); pintaResumen();
+      return;
+    }
+    const acc = b.dataset.accion;
+    if (acc === 'revisar') {
+      const err = valida();
+      if (err) { pintaResumen(err); return; }
+      paso = 'revision'; pintaResumen();
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (acc === 'editar') { paso = 'edicion'; pintaResumen(); }
+    else if (acc === 'enviar' && b.getAttribute('aria-disabled') === 'true') ev.preventDefault();
+  });
+  sec.addEventListener('input', (ev) => {
+    const t = ev.target;
+    const li = t.closest('.pitem');
+    if (li && t.matches('input[type=text]')) { const e = estado.get(li.dataset.id); if (e) e.nota = t.value; if (paso === 'edicion') pintaResumen(); return; }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+  });
+  sec.addEventListener('change', (ev) => {
+    const t = ev.target;
+    if (t.name === 'entrega') { entrega = t.value; paso = 'edicion'; pintaResumen(); }
+    if (t.dataset.c) campos[t.dataset.c] = t.value;
+    if (t.dataset.accion === 'confirmo') {
+      const a = $('a[data-accion=enviar]', el);
+      if (t.checked) { a.href = waUrl(); a.setAttribute('aria-disabled', 'false'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+    }
+  });
+  sec.addEventListener('focusout', (ev) => { if (ev.target.closest('.pitem__nota') && paso === 'edicion') pintaResumen(); });
+
+  // barra fija del celular: solo mientras la carta está a la vista y el resumen no
+  const visible = { sec: false, res: false };
+  const actualiza = () => { barra.classList.toggle('is-visible', visible.sec && !visible.res); };
+  new IntersectionObserver((es) => { visible.sec = es[0].isIntersecting; actualiza(); }, { threshold: 0 }).observe(sec);
+  new IntersectionObserver((es) => { visible.res = es[0].isIntersecting; actualiza(); }, { threshold: 0.15 }).observe(el);
+
+  pintaLista(); pintaResumen(); actualiza();
+  window.__pedido = { mensaje, waUrl };
+})();
+
+// Portada y estados de la página
+(() => {
+  // video de portada: el visible (celular o computador) corre; se pausa fuera de pantalla; con movimiento reducido o si falla, queda el poster
+  const vs = [...document.querySelectorAll('.hero__video')];
+  if (vs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vis = { hero: true };
+    const act = () => vs.forEach((v) => { v.muted = true; if (!v.offsetParent) { v.pause(); return; } vis.hero ? (v.paused && v.play().catch(() => {})) : v.pause(); });
+    vs.forEach((v) => v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true }));
+    new IntersectionObserver((es) => { vis.hero = es[0].isIntersecting; act(); }, { threshold: 0 }).observe(document.getElementById('inicio'));
+    addEventListener('resize', act); act();
+  } else vs.forEach((v) => v.removeAttribute('autoplay'));
+  const hero = document.getElementById('inicio');
+  if (hero) new IntersectionObserver((es) => document.body.classList.toggle('pasa-hero', !es[0].isIntersecting), { threshold: 0, rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+  // la barra de arriba se vuelve sólida apenas empieza el scroll, para que nunca quede texto debajo de ella
+  const tope = document.getElementById('tope');
+  if (tope) new IntersectionObserver((es) => document.body.classList.toggle('desplazado', !es[0].isIntersecting), { threshold: 0 }).observe(tope);
+  const ped = document.getElementById('pedido');
+  if (ped) new IntersectionObserver((es) => document.body.classList.toggle('en-pedido', es[0].isIntersecting), { threshold: 0 }).observe(ped);
+})();
+
+    </script>
+  </body>
+</html>
